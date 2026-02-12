@@ -1,0 +1,38 @@
+name: Release (Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Pub get
+        run: dart pub get
+
+      - name: Test
+        run: dart test
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Build exe
+        run: dart compile exe bin/mandarin_rhyme_tool.dart -o mandarin_rhyme_tool_windows_x64.exe
+
+      - name: Release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mandarin_rhyme_tool_windows_x64.exe

@@ -1,0 +1,18 @@
+name: mandarin_rhyme_tool
+description: Offline Mandarin rhyme tool with CLI and MCP server.
+version: 0.1.0
+
+executables:
+  mandarin_rhyme_tool: mandarin_rhyme_tool
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  args: ^2.6.0
+  archive: ^4.0.7
+  collection: ^1.19.0
+
+dev_dependencies:
+  lints: ^5.0.0
+
